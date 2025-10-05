@@ -1,0 +1,646 @@
+@import url('https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Kumbh+Sans:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+* {
+    font-family:Kumbh Sans;
+}
+body {
+    height: fit-content;
+    overflow: hidden;
+}
+body.stop-scroll {
+    overflow: hidden;
+}
+#container {
+    width:100%;
+}
+#nav {
+    width:85%;
+    height:80px;
+    display: flex;
+    justify-content: flex-start;
+    align-items:center;
+    position:relative;
+    left:7.5%;
+    padding-bottom:10px;
+    border-bottom:2px solid hsl(220, 14%, 75%);
+}
+#navLogo {
+    display:flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+#navItems{
+    display:flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap:wrap;
+    flex-direction: row;
+    gap:30px;
+}
+#navItems li {
+    list-style: none;
+}
+#navItems li a {
+    text-decoration:none;
+    color:hsl(219, 9%, 45%);
+    padding-bottom:36px;
+    border-bottom:4px solid transparent;
+}
+#navItems li a:hover {
+    border-bottom:4px solid hsl(26, 100%, 55%);
+    color:#000;
+}
+#navCart {
+    display:flex;
+    flex-grow: 1;
+    justify-content: flex-end;
+}
+#navCart img:hover {
+    filter: brightness(0);
+    cursor:pointer;
+}
+#navAvatar {
+    display:flex;
+    justify-content: flex-end;
+    border:2px solid transparent;
+    border-radius:50px;
+    margin-left:20px;
+    transition: 0.3s;
+    cursor:pointer;
+}
+#navAvatar:hover {
+    border:2px solid hsl(26, 100%, 55%);
+}
+#navAvatar img {
+    width:50px;
+    height:50px;
+}
+#cartContent {
+    display:none;
+    flex-direction:column;
+    align-items: center;
+    justify-content:center;
+    background-color:#f5f5f5;
+    width:280px;
+    height:200px;
+    border-radius:10px;
+    position:absolute;
+    left:1150px;
+    top:120px;
+    box-shadow:5px 10px 100px rgb(191, 191, 191);
+}
+#cartHead {
+    position:relative;
+    top:10px;
+    left:10px;
+    font-weight:600;
+}
+#cartHead::before {
+    content:"";
+    position:absolute;
+    left:-10px;
+    width:280px;
+    height: 30px;
+    background-color:transparent;
+    border-bottom:2px solid hsl(220, 14%, 75%);
+}
+#cartBody {
+    font-weight:600;
+}
+#slider {
+    width:450px;
+    height:450px;
+    position:relative;
+    left:15%;
+    top:50px;
+}
+#slides {
+    display:flex;
+    width:100%;
+    height:100%;
+    overflow: hidden;
+    cursor:pointer;
+}
+#slides img {
+    width:450px;
+    height:450px;
+    border-radius: 15px;
+}
+#prevBtn , #nextBtn {
+    display: none;
+}
+#dot {
+    display: flex;
+    gap:15px;
+    position:relative;
+    top:20px;
+}
+#dot img {
+    width:100px;
+    height:100px;
+    border-radius:10px;
+    cursor:pointer;
+    border:1px solid transparent; 
+    padding:1px;
+}
+#dot img:hover {
+    filter:blur(1px);
+    border:1px solid hsl(26, 100%, 55%);
+}
+#before {
+    content:"";
+    width:100px;
+    height:100px;
+    position:absolute;
+    bottom:-124px;
+    border-radius:10px;
+    border:2px solid hsl(26, 100%, 55%);
+    background-color: #ffffff9f;
+    cursor:pointer;
+}
+#content {
+    height:fit-content;
+}
+#productInfo {
+    width:50%;
+    height:500px;
+    position:relative;
+    left:48%;
+    bottom:380px;
+    display:flex;
+    flex-direction: column;
+    flex-wrap:wrap;
+    align-items: start;
+    justify-content: space-between;
+}
+#sneakerComp {
+    text-transform: uppercase;
+    color:hsl(219, 9%, 45%);
+    font-size:16px;
+    font-weight:600;
+    position:relative;
+    top:30px;
+}
+#fallLim {
+    width:50%;
+    font-size:40px;
+}
+#descrip {
+    color:hsl(219, 9%, 45%);
+    width:60%;
+    line-height: 29px;
+    font-size:16px;
+}
+#price {
+    display:flex;
+    flex-direction:column;
+    width:25%;
+}
+#priceAfter {
+    font-size:27px;
+    font-weight:700;
+}
+#discount {
+    position:relative;
+    bottom:30px;
+    left:130px;
+    font-size:16px;
+    font-weight:500;
+    background-color:#000;
+    color:#fff;
+    text-align:center;
+    width:50px;
+    border-radius:5px;
+    padding-top:3px;
+    padding-bottom:3px;
+}
+#priceBefore {
+    text-decoration:line-through;
+    color:hsl(219, 9%, 45%);
+    font-size:18px;
+    font-weight:500;
+}
+#vote {
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color:hsl(223, 64%, 98%);
+    width:150px;
+    height:50px;
+    border-radius:10px;
+    position:relative;
+    top:40px;
+}
+#plusBtn , #minusBtn {
+    background-color: transparent;
+    border:none;
+    cursor:pointer;
+}
+#plusBtn:hover , #minusBtn:hover {
+    filter:brightness(1.5)
+}
+#minusBtn {
+    position:relative;
+    bottom:2px;
+}
+#count {
+    font-weight:500;
+    cursor:pointer;
+}
+#addToCart {
+    width:250px;
+    height: 50px;
+    border-radius:10px;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    background-color:hsl(26, 100%, 55%);
+    gap:10px;
+    position:relative;
+    bottom:20px;
+    left:170px;
+    font-weight:600;
+    cursor: pointer;
+    border:none;
+}
+#addToCart:hover {
+    background-color: hsl(25, 100%, 68%);
+}
+#addCartIcon {
+    filter:brightness(0)
+}
+#cartProduct {
+    width:60px;
+    height:60px;
+    border-radius:5px;
+    position:relative;
+    top:20px;
+}
+#fallEdit {
+    position:relative;
+    bottom:40px;
+    left:65px;
+    font-size:15px;
+    color:hsl(219, 9%, 45%);
+    text-transform: capitalize;
+    font-weight:400;
+}
+#cartPrices {
+    display:flex;
+    position:relative;
+    bottom:30px;
+    left:65px;
+    gap:5px;
+}
+#cartPrice {
+    font-size:15px;
+    color:hsl(219, 9%, 45%);
+    font-weight:400;
+}
+#cartCount {
+    font-size:15px;
+    color:hsl(219, 9%, 45%);
+    font-weight:400;
+}
+#cartTotal {
+    font-size:15px;
+}
+#checkoutBtn {
+    background-color: hsl(26, 100%, 55%);
+    border:none;
+    width:260px;
+    height: 40px;
+    border-radius:5px;
+    font-weight: 600;
+    cursor:pointer;
+}
+#checkoutBtn:hover {
+    background-color:hsl(25, 100%, 68%);
+    color:white;
+}
+#cartActive {
+    display:none;
+}
+#lightBox {
+    display:none;
+    position:absolute;
+    top:17%;
+    left:30%;
+    width:500px;
+    height:500px;
+    overflow: hidden;
+    border-radius:10px;
+}
+.containerChange {
+    width:100%;
+    height:100%;
+    background-color: #acacac;
+    filter: brightness(0.5);
+    position: absolute;
+}
+#lightBox img {
+    width:100%;
+    height:100%;
+}
+#lightBoxDotts {
+    position:absolute;
+    top:87%;
+    left:34%;
+    display:none; /*flex*/
+    gap:20px;
+    cursor:pointer;
+}
+#lightBoxDotts img {
+    width:80px;
+    height:80px;
+    border-radius:5px;
+}
+#lightBoxPrevBtn {
+    display: none;
+    position:absolute;
+    top:50%;
+    left:28%;
+    background-color:white;
+    border:none;
+    width:50px;
+    height:50px;
+    border-radius:50px;
+    cursor: pointer;
+}
+#lightBoxNextBtn {
+    display:none;
+    position:absolute;
+    top:50%;
+    left:61%;
+    width:50px;
+    height:50px;
+    background-color:white;
+    border-radius:50px;
+    border:none;
+    cursor:pointer;
+}
+#lightBoxCloseBtn {
+    display:none;
+    position:absolute;
+    top:11%;
+    left:60%;
+    width:50px;
+    height:50px;
+    background-color:transparent;
+    border:none;
+    cursor:pointer;
+}
+#lightBoxCloseBtn img {
+    width:20px;
+    height:20px;
+    filter:brightness(5)
+}
+#overlay {
+    display:none;
+    position:absolute;
+    top:0;
+    left:0;
+    background-color: rgba(0, 0, 0, 0.5);
+    width:100%;
+    height:100%;
+    z-index:1;
+}
+#cartEmpty {
+    position:relative;
+    top:40%;
+    left:20%;
+}
+#cartActive {
+    position:relative;
+    top:10px;
+    left:10px;
+}
+#navToggle {
+    display:none;
+}
+#navToggleClose {
+    display:none;
+}
+#prevSlideBtn , #nextSlideBtn {
+    display:none
+}
+/*---------------------------------------------------------------------------------------------------------------media queri-------------------------------------------------------------------------------------------*/
+
+@media (max-width:480px) {
+    body {
+        overflow-y:scroll;
+    }
+    #nav {
+        padding-bottom:0;
+        border:none;
+        width:100%;
+        left:0;
+    }
+    #navLogo {
+        position:relative;
+        left:50px;
+    }
+    #navItems {
+        display:none;
+    }
+    .navItems1 {
+        position: absolute;
+        z-index:10;
+        top:-30px;
+        padding-top:80px;
+        left:-30px;
+        background-color:hsl(223, 64%, 98%);
+        height:700px;
+        width:150px;
+        gap:35px;
+    }
+    .navToggleClose1 {
+        position:absolute;
+        top:25px;
+        z-index:11;
+        background-color:transparent;
+        border:none;
+    }
+    #navToggleClose:hover {
+        filter:brightness(0)
+    }
+    #navItems li a {
+        color:black;
+        font-weight:700;
+        padding-bottom:10px;
+    }
+    #navToggle {
+        display:block;
+        position: relative;
+        right:420px;
+        top:3px;
+        background-color: transparent;
+        border:none;
+    }
+    #navToggle img {
+        width:20px;
+        height:20px;
+    }
+    #navToggle img:hover {
+        filter:brightness(0.5)
+    }
+    #navCart {
+        position:relative;
+        left:20px;
+    }
+    #navAvatar {
+        position:relative;
+        left:20px;
+    }
+    #navAvatar img {
+        width:40px;
+        height:40px;
+    }
+    #slider {
+        position:relative;
+        top:0;
+        left:-10px;
+        width:480px;
+        height:480px;
+    }
+    #slides img {
+        width:480px;
+        height:480px;
+        border-radius:0;
+    }
+    #dot {
+        display:none;
+    }
+    #before {
+        display:none;
+    }
+    #productInfo {
+        position:relative;
+        left:20px;
+        top:0px;
+    }
+    #sneakerComp {
+        position:relative;
+        top:30px;
+        font-size:15px;
+        font-weight: 700;
+    }
+    #fallLim {
+        position:relative;
+        top:0px;
+        width:480px;
+    }
+    #descrip {
+        width:450px;
+        font-size:18px;
+        position:relative;
+        top:-10px;
+    }
+    #price {
+        display:flex;
+        flex-direction: row;
+    }
+    #discount {
+        position:relative;
+        top:3px;
+        left:40px;
+        height:20px;
+        padding-right:10px;
+        padding-left:10px;
+    }
+    #priceBefore {
+        position:relative;
+        left:200px;
+        top:5px;
+        font-weight:600;
+        font-size:18px;
+    }
+    #vote {
+        position:relative;
+        top:0;
+        width:420px;
+        height:60px;
+    }
+    #addToCart {
+        position:relative;
+        top:5px;
+        left:0;
+        width:420px;
+        height:60px;
+    }
+    #cartContent {
+        position:absolute;
+        left:50px;
+        z-index:10;
+        box-shadow: none;
+        width:380px;
+        height:240px;
+    }
+    #cartHead {
+        top:20px;
+        font-weight:700;
+    }
+    #cartHead::before {
+        width:380px;
+        top:10px
+    }
+    #cartEmpty {
+        left:30%;
+    }
+    #cartActive {
+        top:50px;
+    }
+    #cartProduct {
+        position:relative;
+        left:20px;
+    }
+    #fallEdit {
+        position:relative;
+        left:100px;
+        font-size:18px;
+        font-weight:600;
+    }
+    #cartPrice {
+        position:relative;
+        left:35px;
+    }
+    #cartCount {
+        position:relative;
+        left:35px;
+    }
+    #cartTotal {
+        position:relative;
+        left:35px;
+    }
+    #checkoutBtn {
+        position:relative;
+        left:0px;
+        width:360px;
+        height:50px;
+        text-align:center;
+    }
+    #lightBox {
+        display:none;
+    }
+    #prevSlideBtn {
+        display:block;
+        position:absolute;
+        left:15px;
+        bottom:200px;
+        background-color:white;
+        border:none;
+        height:40px;
+        width:40px;
+        border-radius:40px;
+    }
+    #nextSlideBtn {
+        display:block;
+        position:absolute;
+        left:405px;
+        bottom:200px;
+        background-color:white;
+        border:none;
+        height:40px;
+        width:40px;
+        border-radius:40px;
+    }
+}

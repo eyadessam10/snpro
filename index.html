@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Frontend Mentor | E-commerce product page</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    .attribution { font-size: 11px; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <div id="overlay"></div>
+    <div id="nav">
+      <div id="navLogo"><img src="images/logo.svg"></div>
+        <ul id="navItems">
+          <li><a href="">Collections</a></li>
+          <li><a href="">Men</a></li>
+          <li><a href="">Women</a></li>
+          <li><a href="">About</a></li>
+          <li><a href="">Contact</a></li>
+        </ul>
+      <div id="navCart"><img src="images/icon-cart.svg" alt=""></div>
+      <div id="navAvatar"><img src="images/image-avatar.png" alt=""></div>
+      <button id="navToggle">
+        <img src="images/icon-menu.svg" alt="">
+      </button>
+      <button id="navToggleClose">
+        <img src="images/icon-close.svg" alt="">
+      </button>
+    </div>
+    <div id="cartContent">
+      <div id="cartHead">Cart</div>
+      <div id="cartEmpty">Your cart is empty</div>
+      <div id="cartBody">
+        <div id="cartActive">
+          <img src="images/image-product-1-thumbnail.jpg" alt="" id="cartProduct">
+          <div id="fallEdit">fall limited edition sneakers</div>
+          <div id="cartPrices">
+            <div id="cartPrice">$125.00</div>
+            <div id="cartCount">x 3</div>
+            <div id="cartTotal">$375.00</div>
+          </div>
+          <button id="checkoutBtn">Checkout</button>
+        </div>
+        </div>
+    </div>
+    <div id="content">
+      <div id="slider">
+        <div id="slides">
+          <img src="images/image-product-1.jpg" alt="slide 1">
+          <img src="images/image-product-2.jpg" alt="slide 2">
+          <img src="images/image-product-3.jpg" alt="slide 3">
+          <img src="images/image-product-4.jpg" alt="slide 4">
+        </div>
+        <button id="prevSlideBtn"><img src="images/icon-previous.svg" alt=""></button>
+        <button id="nextSlideBtn"><img src="images/icon-next.svg" alt=""></button>
+        <div id="dot">
+          <img src="images/image-product-1.jpg" alt="" id="dot1">
+          <img src="images/image-product-2.jpg" alt="" id="dot2">
+          <img src="images/image-product-3.jpg" alt="" id="dot3">
+          <img src="images/image-product-4.jpg" alt="" id="dot4">
+        </div>
+        <div id="before"></div>
+      </div>
+      <div id="productInfo">
+        <div id="sneakerComp">
+          Sneaker Company
+        </div>
+        <h1 id="fallLim">
+          Fall Limited Edition Sneakers
+        </h1>
+        <div id="descrip">
+          These low-profile sneakers are your perfect casual wear companion. Featuring a 
+          durable rubber outer sole, they’ll withstand everything the weather can offer.
+        </div>
+        <div id="price">
+          <span id="priceAfter">$125.00</span>
+          <span id="discount">50%</span>
+          <span id="priceBefore">$250.00</span>
+        </div>
+        <div id="vote">
+          <button id="minusBtn"><img src="images/icon-minus.svg" alt=""></button>
+          <div id="count">1</div>
+          <button id="plusBtn"><img src="images/icon-plus.svg" alt=""></button>
+        </div>
+        <button id="addToCart">
+          <img src="images/icon-cart.svg" alt="" id="addCartIcon">
+          Add to cart
+        </button>
+      </div>
+    </div>
+    <div id="lightBox">
+      <img src="images/image-product-1.jpg" alt="" id="lightImg1">
+      <img src="images/image-product-2.jpg" alt="" id="lightImg2">
+      <img src="images/image-product-3.jpg" alt="" id="lightImg3">
+      <img src="images/image-product-4.jpg" alt="" id="lightImg4">
+    </div>
+    <div id="lightBoxDotts">
+      <img src="images/image-product-1-thumbnail.jpg" alt="" id="lightDot1">
+      <img src="images/image-product-2-thumbnail.jpg" alt="" id="lightDot2">
+      <img src="images/image-product-3-thumbnail.jpg" alt="" id="lightDot3">
+      <img src="images/image-product-4-thumbnail.jpg" alt="" id="lightDot4">
+    </div>
+    <div id="lightBoxBtns">
+      <button id="lightBoxPrevBtn"><img src="images/icon-previous.svg" alt=""></button>
+      <button id="lightBoxNextBtn"><img src="images/icon-next.svg" alt=""></button>
+      <button id="lightBoxCloseBtn"><img src="images/icon-close.svg" alt=""></button>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>
